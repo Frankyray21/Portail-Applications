@@ -1,11 +1,9 @@
 import {
   Accessibility,
-  AudioLines,
   Box,
   Boxes,
   ClipboardList,
   HardHat,
-  Wrench,
 } from 'lucide-react';
 import { ressource } from '@/lib/base';
 import { application, logo, type IconeId } from '@/lib/catalogue';
@@ -13,8 +11,6 @@ import { application, logo, type IconeId } from '@/lib/catalogue';
 // Repli pour une application qui n'a pas encore de logo à elle.
 const PLAQUES = {
   tms: Accessibility,
-  bruit: AudioLines,
-  rodbot: Wrench,
   procedures: ClipboardList,
   visite: Box,
   chantier: HardHat,

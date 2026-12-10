@@ -6,15 +6,13 @@ const base = '/Portail-Applications/';
 const dossier = resolve('dist/client/Portail-Applications');
 const APPS = [
   'tms',
-  'bruit',
-  'rodbot',
   'procedures',
   'visite',
   'chantier',
   'pieces',
 ];
 const PAGES = [
-  ['', 'Les sept applications'],
+  ['', 'Les cinq applications'],
   ['applications/', 'Applications'],
   ['recherche/', 'Rechercher'],
   ...APPS.map((id) => [`app/${id}/`, null]),
@@ -77,7 +75,7 @@ const liste = sansScript(lu('applications/'));
 assert.equal(
   (liste.match(/class="rangee"/g) ?? []).length,
   APPS.length,
-  'sept rangées',
+  'cinq rangées',
 );
 assert.ok(
   !liste.includes('frankyray21.github.io'),

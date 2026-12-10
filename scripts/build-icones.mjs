@@ -22,21 +22,12 @@ if (!existsSync(LOGO)) {
 const NOIR = '#000000';
 const RES = 'android/app/src/main/res';
 
-// Le logo porte son mot-symbole « Portail SST / MRI ». En dessous d'une
-// centaine de pixels il devient une tache : pour les petites tailles on ne
-// garde que la grappe de quatre tuiles. Les bornes sont relevées dans le
-// fichier même — les tuiles vont de x 214 à 1036, le cadre rouge s'arrête à
-// x 53, et la bande presque noire de y 887 à 911 sépare les tuiles du
-// mot-symbole. On laisse une trentaine de pixels d'air autour.
-const GRAPPE = { left: 180, top: 106, width: 891, height: 791 };
-const MARGE = Math.round((GRAPPE.width - GRAPPE.height) / 2);
-
-const marque = () =>
-  sharp(LOGO)
-    .extract(GRAPPE)
-    .extend({ top: MARGE, bottom: MARGE, background: NOIR })
-    .png()
-    .toBuffer();
+// Le logo est simplifié (1.21) : une plaque noire au cadre rouge et la
+// grille des applications, sans illustration ni mot-symbole. Il reste net
+// à toutes les tailles, donc la marque et le favicon le prennent entier.
+// Sa source vectorielle est assets/logo-portail.svg ; le PNG en est tiré une
+// fois (sharp), et c'est lui que lit ce script.
+const marque = () => sharp(LOGO).png().toBuffer();
 
 const entier = () => sharp(LOGO).png().toBuffer();
 
@@ -84,7 +75,7 @@ const cercle = (cote) =>
 
 console.log('Source : assets/logo-portail.png');
 
-console.log('Marque et favicon (la grappe seule, lisible en petit) :');
+console.log('Marque et favicon :');
 await ecrire('public/marque.png', sharp(await marque()).resize(320, 320));
 await ecrire('public/favicon.png', sharp(await marque()).resize(64, 64));
 

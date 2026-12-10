@@ -76,7 +76,7 @@ export function Recherche() {
       </p>
       {resultats.length === 0 ? (
         <p className="vide">
-          Rien ne correspond. Essayez un thème comme « bruit », « forage » ou
+          Rien ne correspond. Essayez un thème comme « ergonomie », « forage » ou
           « quiz ».
         </p>
       ) : (

@@ -16,8 +16,6 @@ export const COLLECTIONS = [
 export type CollectionId = (typeof COLLECTIONS)[number]['id'];
 export type IconeId =
   | 'tms'
-  | 'bruit'
-  | 'rodbot'
   | 'procedures'
   | 'visite'
   | 'chantier'
@@ -49,7 +47,7 @@ export interface Application {
    * lié, `display: standalone`, icônes 192/512/masquable et service worker.
    * Relevé dans l'application publiée, jamais supposé — une application sans
    * tout cela ne s'installe pas, et le portail ne doit pas le promettre.
-   * Les quatre premières ont été vérifiées sur leur branche publiée le
+   * Les deux premières ont été vérifiées sur leur branche publiée le
    * 21 septembre 2026, la visite du plancher le 16 novembre 2026, le
    * chantier Cubex ITH et Pièces 3D le 9 décembre 2026 (ni manifeste lié,
    * ni icônes : ils ne s'installent pas depuis le navigateur).
@@ -92,56 +90,6 @@ collection: 'prevention',
     depot: 'https://github.com/Frankyray21/TMS',
     color: 'blue',
     tags: ['Ergonomie', 'Formation'],
-  },
-  {
-    id: 'bruit',
-    title: 'Bruit',
-    subtitle: 'Protection auditive',
-    description:
-      'Explorer la protection auditive avec une formation interactive et des calculateurs d’exposition au bruit.',
-    resume:
-      'Le bon réflexe face au bruit : comprendre le risque, choisir sa protection, garder les bons gestes tout au long du quart. Une formation courte, faite pour être suivie sur le terrain.',
-    contenu: [
-      'Six modules, environ quinze minutes',
-      'Quiz de validation',
-      'Estimation de l’exposition d’un quart',
-      'Outils de choix du protecteur',
-      'Suivi de sa progression',
-    ],
-    captures: 3,
-        logo: true,
-        installable: true,
-collection: 'prevention',
-    url: 'https://frankyray21.github.io/Bruit/',
-    depot: 'https://github.com/Frankyray21/Bruit',
-    color: 'red',
-    tags: ['Audition', 'Calculateurs'],
-  },
-  {
-    id: 'rodbot',
-    title: 'RodBot LP',
-    subtitle: 'Formation opérateur',
-    description:
-      'Formation à la manutention robotisée des tiges de forage, avec modules, quiz et simulateurs.',
-    resume:
-      'La formation à l’exploitation du système robotisé Borterra RodBot LP, fondée sur le manuel de l’opérateur OM 10667. Bilingue, faite pour la tablette, et pensée pour des opérateurs plutôt que pour des ingénieurs.',
-    contenu: [
-      'Huit étapes de formation',
-      'Connaître la machine et travailler en sécurité',
-      'Trouver les commandes, utiliser la télécommande',
-      'Lire l’écran et les alarmes',
-      'Démarrer, déplacer, manipuler les tiges',
-      'Entretenir et dépanner',
-      'Quiz par module, seuil de réussite de 70 %',
-    ],
-    captures: 3,
-        logo: true,
-        installable: true,
-collection: 'forage',
-    url: 'https://frankyray21.github.io/RodBot/',
-    depot: 'https://github.com/Frankyray21/RodBot',
-    color: 'orange',
-    tags: ['Équipement', 'Simulation'],
   },
   {
     id: 'procedures',
