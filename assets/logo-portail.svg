@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254">
+  <!-- Logo simplifié du Portail SST — MRI : la plaque noire au cadre rouge,
+       et la grille des applications, à plat. Une tuile rouge (#d22325, le
+       rouge exact du logo MRI), trois tuiles blanches. Rien d'autre : il
+       doit rester net jusqu'au favicon de 16 px. -->
+  <rect x="40" y="40" width="1174" height="1174" rx="230" fill="#000000" stroke="#d22325" stroke-width="44"/>
+  <rect x="267" y="267" width="330" height="330" rx="64" fill="#d22325"/>
+  <rect x="657" y="267" width="330" height="330" rx="64" fill="#ffffff"/>
+  <rect x="267" y="657" width="330" height="330" rx="64" fill="#ffffff"/>
+  <rect x="657" y="657" width="330" height="330" rx="64" fill="#ffffff"/>
+</svg>

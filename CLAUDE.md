@@ -57,8 +57,9 @@ logo : rouge `#d22325` sur noir. Ne pas en inventer d'autres.
   qui doit l'être en sort par `node scripts/build-icones.mjs` — favicon,
   marque du bandeau, icônes du manifeste, lanceur Android, écran de
   lancement. Ne jamais retoucher un PNG d'icône à la main, les familles
-  divergeraient. Aux petites tailles (marque, favicon) le script ne garde
-  que la grappe de quatre tuiles : le mot-symbole y serait une tache.
+  divergeraient. Depuis 1.21 le logo est simplifié (plaque noire, cadre
+  rouge, grille de quatre tuiles à plat, sans mot-symbole) ; sa source
+  vectorielle est `assets/logo-portail.svg`, d'où le PNG est tiré.
 - Les icônes sont quantifiées en palette : sans ça la seule icône de 512 px
   pèse 295 Ko, et tout est préchargé pour l'usage hors ligne.
 - **Le sombre est le thème par défaut**, quel que soit le réglage de
@@ -68,8 +69,8 @@ logo : rouge `#d22325` sur noir. Ne pas en inventer d'autres.
 
 ## Chaque application, une seule fois
 
-L'accueil présente les six applications **une fois**, et rien d'autre
-au-dessus : pas de titre de cérémonie, pas de chapeau. « Les six
+L'accueil présente les cinq applications **une fois**, et rien d'autre
+au-dessus : pas de titre de cérémonie, pas de chapeau. « Les cinq
 applications » est le `h1` de la page, et la liste commence tout de suite.
 Sur une tablette de terrain, chaque ligne avant les applications est une
 ligne de trop. Une mise en avant éditoriale, si elle revient un jour, doit

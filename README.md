@@ -5,16 +5,15 @@ International. Chaque application a sa fiche :
 présentation, ce qu’elle contient, captures d’écran, et un bouton pour
 l’ouvrir. Le portail ne copie ni les données ni les comptes des applications.
 
-Deux onglets : **Découvrir** (les sept applications) et **Applications**
+Deux onglets : **Découvrir** (les cinq applications) et **Applications**
 (le catalogue par collection). La recherche est un champ du bandeau, présent
 sur toutes les pages : elle filtre sur le nom, les thèmes et le contenu des
 fiches.
 
 ## Collections
 
-- **Prévention & découverte** : Prévention des TMS, Bruit.
-- **Forage & procédures** : RodBot LP, Procédures de forage MRI, Visite du
-  plancher, Chantier Cubex ITH, Pièces 3D.
+- **Prévention & découverte** : Prévention des TMS.
+- **Forage & procédures** : Procédures de forage MRI, Visite du plancher, Chantier Cubex ITH, Pièces 3D.
 
 Aucune note, aucune étoile, aucun avis, aucun compteur de téléchargement,
 aucun classement : rien de tout cela n’existe, donc rien de tout cela n’est
@@ -207,6 +206,17 @@ Avant de déployer, relever la release :
 ```sh
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
+
+## Version 1.21.0
+
+- **Bruit et RodBot LP retirés**, à la demande : leurs fiches, captures,
+  logos et codes QR. Le portail compte cinq applications, et l'accueil dit
+  « Les cinq applications ».
+- **Logo simplifié**, à la demande : la plaque noire au cadre rouge et la
+  grille des applications à plat (une tuile rouge, trois blanches), sans
+  illustrations ni mot-symbole. Source vectorielle `assets/logo-portail.svg`;
+  favicon, marque, icônes du manifeste et icônes Android en sont régénérés
+  par `node scripts/build-icones.mjs`.
 
 ## Version 1.20.0
 

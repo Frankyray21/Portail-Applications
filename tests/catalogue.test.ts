@@ -10,12 +10,13 @@ import {
   logo,
 } from '../lib/catalogue.ts';
 
-await test('les sept applications ont un identifiant unique', () => {
-  assert.equal(APPLICATIONS.length, 7);
-  assert.equal(new Set(APPLICATIONS.map((app) => app.id)).size, 7);
+await test('les cinq applications ont un identifiant unique', () => {
+  assert.equal(APPLICATIONS.length, 5);
+  assert.equal(new Set(APPLICATIONS.map((app) => app.id)).size, 5);
 });
-await test('le wiki n’est plus au catalogue', () => {
-  assert.equal(application('wiki'), undefined);
+await test('le wiki, Bruit et RodBot ne sont plus au catalogue', () => {
+  for (const id of ['wiki', 'bruit', 'rodbot'])
+    assert.equal(application(id), undefined);
   assert.ok(!APPLICATIONS.some((app) => app.url.includes('wiki-sst-mines')));
 });
 await test('les secteurs annoncés ont chacun leurs équipements', () => {
@@ -141,6 +142,6 @@ await test('le manifeste parle du même chemin de base que le code', async () =>
     );
 });
 await test('application() retrouve une fiche et ignore un identifiant inconnu', () => {
-  assert.equal(application('rodbot')?.title, 'RodBot LP');
+  assert.equal(application('visite')?.title, 'Visite du plancher');
   assert.equal(application('inexistant'), undefined);
 });
