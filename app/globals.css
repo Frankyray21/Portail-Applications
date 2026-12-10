@@ -441,7 +441,7 @@ h3 {
   color: var(--encre);
 }
 
-/* ---------- Accueil : les six applications ---------- */
+/* ---------- Accueil : les sept applications ---------- */
 .essentiels {
   margin-bottom: 44px;
 }
@@ -462,14 +462,6 @@ h3 {
   color: var(--rouge-appui);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-/* Posé au fil d'un paragraphe, le lien garde sa cible de 44 px mais ne
-   gonfle plus la ligne : ses marges négatives ramènent sa boîte de ligne
-   à l'interligne du texte. */
-.fonds__lede .lien-rouge {
-  margin-block: -10px;
-  vertical-align: baseline;
-  white-space: normal;
 }
 .essentiels__tete {
   display: flex;
@@ -1246,70 +1238,22 @@ h3 {
   }
 }
 
-/* ---------- Le fond documentaire : les sujets du wiki ---------- */
+/* ---------- Fiche : les équipements par secteur ---------- */
 
-.fonds {
-  margin-bottom: var(--gouttiere);
-}
-.fonds__lede {
-  max-width: 62ch;
-  margin: 6px 0 16px;
-  color: var(--encre-douce);
-  line-height: 1.55;
-}
-.sujets {
+.secteurs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px 32px;
 }
-.sujets a {
-  display: grid;
-  align-content: start;
-  gap: 4px;
-  min-height: 96px;
-  height: 100%;
-  padding: 14px 16px;
-  border: 1px solid var(--filet-doux);
-  border-radius: var(--rayon);
-  background: var(--fond);
-  transition: background 0.14s ease-out, border-color 0.14s ease-out;
-}
-.sujets a:hover {
-  background: var(--surface);
-  border-color: var(--filet);
-}
-.sujets a:active {
-  transform: scale(0.99);
-}
-.sujets__titre {
+.secteur h3 {
+  margin: 0 0 8px;
   font-family: var(--affiche);
   font-size: 1.0625rem;
   font-weight: 800;
-  line-height: 1.25;
   color: var(--encre);
 }
-.sujets__exemples {
-  color: var(--encre-douce);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-.sujets__compte {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 2px;
-  color: var(--rouge);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sujets a {
-    transition: none;
-  }
-  .sujets a:active {
-    transform: none;
-  }
+.secteur .contenu {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ---------- Emporter le portail ---------- */

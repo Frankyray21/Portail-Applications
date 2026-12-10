@@ -5,23 +5,25 @@ International. Chaque application a sa fiche :
 présentation, ce qu’elle contient, captures d’écran, et un bouton pour
 l’ouvrir. Le portail ne copie ni les données ni les comptes des applications.
 
-Deux onglets : **Découvrir** (les six applications) et **Applications**
+Deux onglets : **Découvrir** (les sept applications) et **Applications**
 (le catalogue par collection). La recherche est un champ du bandeau, présent
 sur toutes les pages : elle filtre sur le nom, les thèmes et le contenu des
 fiches.
 
 ## Collections
 
-- **Prévention & découverte** : Prévention des TMS, Bruit, WIKI SST — Mines.
+- **Prévention & découverte** : Prévention des TMS, Bruit.
 - **Forage & procédures** : RodBot LP, Procédures de forage MRI, Visite du
-  plancher.
+  plancher, Chantier Cubex ITH, Pièces 3D.
 
 Aucune note, aucune étoile, aucun avis, aucun compteur de téléchargement,
 aucun classement : rien de tout cela n’existe, donc rien de tout cela n’est
 affiché. Un test du catalogue et le validateur d’export le vérifient à chaque
 construction.
 
-Les URL publiques des six applications ont été vérifiées le 16 novembre 2026.
+Les URL publiques des applications ont été vérifiées le 16 novembre 2026 ;
+celles de Chantier Cubex ITH et de Pièces 3D sont relevées sur leur dépôt
+le 9 décembre 2026.
 Aucun dépôt privé n’est affiché. Pas de mesure d’audience, de compte ou de
 stockage partagé ajouté au portail. Chaque application garde son fonctionnement.
 
@@ -205,6 +207,26 @@ Avant de déployer, relever la release :
 ```sh
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
+
+## Version 1.20.0
+
+- **Le portail suit les applications réellement utilisées** : celles sur
+  lesquelles le travail a porté ces dernières semaines (dépôts poussés entre
+  le 4 et le 10 décembre 2026). Sept applications.
+- **WIKI SST — Mines retiré**, avec son bloc « Le fond documentaire » de
+  l'accueil, sa fiche, ses sujets, sa capture, son logo et son code QR.
+- **Chantier Cubex ITH** entre au catalogue, dans « Forage & procédures » :
+  le jeu de formation SST sur le forage long-trou ITH avec la Cubex MRI 5200
+  (PRO-OP-ITH-004). Fiche relevée dans l'accueil du jeu (v60), trois
+  captures prises en le faisant tourner.
+- **Pièces 3D** entre au catalogue : les équipements en 3D éclatée d'après
+  leurs manuels de pièces. La fiche ne présente que les grands équipements,
+  pas les outils à main, rangés en deux secteurs : **Forage au diamant (DD)**
+  et **Forage ITH**. Trois captures prises dans l'application en marche
+  (Cubex 5200, BTI LP12, STM-1500).
+- Ni l'un ni l'autre n'a de manifeste lié ni d'icônes : `installable` est
+  faux, la fiche ne promet pas d'installation. Pas de logo propre : la
+  plaque colorée sert de repère.
 
 ## Version 1.19.0
 

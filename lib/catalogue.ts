@@ -19,8 +19,9 @@ export type IconeId =
   | 'bruit'
   | 'rodbot'
   | 'procedures'
-  | 'wiki'
-  | 'visite';
+  | 'visite'
+  | 'chantier'
+  | 'pieces';
 
 export interface Application {
   id: IconeId;
@@ -34,6 +35,11 @@ export interface Application {
   /** Nombre de captures dans public/captures : <id>-1.jpg .. <id>-N.jpg */
   captures: number;
   /**
+   * Pour une application qui couvre plusieurs secteurs de forage : ses
+   * principaux équipements, rangés par secteur. Relevés dans l'application.
+   */
+  secteurs?: readonly { titre: string; equipements: readonly string[] }[];
+  /**
    * Vrai quand l'application a son propre logo, repris dans
    * public/logos/<id>.png. Sinon, la plaque colorée sert de repère.
    */
@@ -43,8 +49,10 @@ export interface Application {
    * lié, `display: standalone`, icônes 192/512/masquable et service worker.
    * Relevé dans l'application publiée, jamais supposé — une application sans
    * tout cela ne s'installe pas, et le portail ne doit pas le promettre.
-   * Les cinq premières ont été vérifiées sur leur branche publiée le
-   * 21 septembre 2026, la visite du plancher le 16 novembre 2026.
+   * Les quatre premières ont été vérifiées sur leur branche publiée le
+   * 21 septembre 2026, la visite du plancher le 16 novembre 2026, le
+   * chantier Cubex ITH et Pièces 3D le 9 décembre 2026 (ni manifeste lié,
+   * ni icônes : ils ne s'installent pas depuis le navigateur).
    */
   installable: boolean;
   collection: CollectionId;
@@ -108,31 +116,6 @@ collection: 'prevention',
     depot: 'https://github.com/Frankyray21/Bruit',
     color: 'red',
     tags: ['Audition', 'Calculateurs'],
-  },
-  {
-    id: 'wiki',
-    // Espace insécable avant le tiret : il ne doit jamais commencer une ligne.
-    title: 'WIKI SST\u00a0— Mines',
-    subtitle: 'Les connaissances en SST',
-    description:
-      'Parcourir les connaissances en santé et sécurité minière selon son rôle et ses besoins.',
-    resume:
-      'L’encyclopédie santé et sécurité du travail en milieu minier. Des notes de cours réunies en un fonds documentaire consultable, classé par discipline, par thème et par notion.',
-    contenu: [
-      'Sept disciplines, du psychosocial au recueil législatif',
-      'Parcours par discipline, par thème et par notion',
-      'Recherche sur l’ensemble du fonds',
-      'Graphe des notions liées',
-      'Espace encadrement',
-    ],
-    captures: 3,
-        logo: true,
-        installable: true,
-collection: 'prevention',
-    url: 'https://frankyray21.github.io/wiki-sst-mines/',
-    depot: 'https://github.com/Frankyray21/wiki-sst-mines',
-    color: 'navy',
-    tags: ['Références', 'Prévention'],
   },
   {
     id: 'rodbot',
@@ -211,98 +194,85 @@ collection: 'forage',
     color: 'navy',
     tags: ['3D', 'Procédures'],
   },
+  {
+    id: 'chantier',
+    title: 'Chantier Cubex ITH',
+    subtitle: 'Le chantier ITH en 3D',
+    description:
+      'Forage long-trou ITH avec la Cubex MRI 5200 (PRO-OP-ITH-004) : visite du chantier et jeux de causerie SST.',
+    resume:
+      'Un jeu de formation SST sur le forage long-trou ITH avec la Cubex MRI 5200, d’après la procédure PRO-OP-ITH-004. On repère les erreurs cachées dans le chantier, on remet la mise en place dans l’ordre, on visite le chantier conforme, et on prend en main la Cubex, le compresseur R-55 et le surcompresseur.',
+    contenu: [
+      'Repérer les erreurs : cinq erreurs cachées, avec la règle et la question de causerie',
+      'Ordonner les étapes : les 20 étapes de mise en place, dans l’ordre de la procédure',
+      'Visiter librement le chantier conforme, et laver la foreuse au boyau d’arrosage',
+      'Aménager la place de travail à partir du catalogue des équipements',
+      'Piloter la Cubex avec les commandes de la console IP67, train dans le trou ou mât couché',
+      'Simuler le compresseur R-55 et le surcompresseur : panneaux, cadrans, cadenassage, scénarios notés et démonstration guidée',
+      'Jeu hors ligne : tout télécharger et le valider avant de descendre',
+    ],
+    captures: 3,
+    logo: false,
+    installable: false,
+    collection: 'forage',
+    url: 'https://frankyray21.github.io/Chantier-Cubex-ITH/',
+    depot: 'https://github.com/Frankyray21/Chantier-Cubex-ITH',
+    color: 'orange',
+    tags: ['3D', 'Procédures', 'Causerie'],
+  },
+  {
+    id: 'pieces',
+    title: 'Pièces 3D',
+    subtitle: 'Les équipements en 3D éclatée',
+    description:
+      'Les foreuses et les équipements de forage en 3D éclatée, d’après leurs manuels de pièces, par secteur : DD et ITH.',
+    resume:
+      'Chaque équipement provient d’un manuel de pièces : listes extraites page par page, assemblages en 3D éclatée jusqu’au plus petit ensemble, vues en coupe et schémas. On touche une pièce pour l’identifier, avec son numéro, sa quantité et la page du manuel.',
+    contenu: [
+      'Vue éclatée, de l’assemblage complet au plus petit ensemble',
+      'Identifier une pièce : numéro, quantité, page du manuel',
+      'Recherche par pièce, description ou assemblage',
+      'Coupe, repères, contours, isoler une pièce',
+      'Schémas et consignes d’entretien',
+    ],
+    secteurs: [
+      {
+        titre: 'Forage au diamant (DD)',
+        equipements: [
+          'Foreuse BTI LP12, unité MRI 4845',
+          'Foreuse DR Fabrication DR1500-U',
+          'Foreuse Usinage Marcotte STM-1500',
+          'Pompe à pistons Bean 420',
+          'Plancher pour foreuse au diamant (PRO-DD-ST-003)',
+        ],
+      },
+      {
+        titre: 'Forage ITH',
+        equipements: [
+          'Foreuse Cubex MRI 5200, et son modèle CAO complet',
+          'Foreuse Cubex MRI 6200',
+          'Train de forage ITH : tiges, marteaux, bits et chariot',
+          'Air, eau et électricité de la place de travail ITH',
+        ],
+      },
+    ],
+    captures: 3,
+    logo: false,
+    installable: false,
+    collection: 'forage',
+    url: 'https://frankyray21.github.io/pieces-3d/',
+    depot: 'https://github.com/Frankyray21/pieces-3d',
+    color: 'teal',
+    tags: ['3D', 'Équipement', 'Pièces'],
+  },
 ];
 
-// Date de la dernière vérification manuelle des six adresses publiques.
+// Date de la dernière vérification manuelle des adresses publiques.
 // Elle est affichée sur le site : la mettre à jour en même temps que les URL.
 export const VERIFICATION_LIENS = '16 novembre 2026';
 
-export interface SujetWiki {
-  id: string;
-  titre: string;
-  exemples: string;
-  articles: number;
-  chemin: string;
-}
-
-// Les sept disciplines du WIKI SST — Mines, relevées sur son propre portail
-// (docs/index.html du dépôt wiki-sst-mines), avec les nombres d'articles que
-// le wiki affiche lui-même. Pour les rafraîchir, les y relire : ne jamais
-// les estimer, et ne jamais en ajouter une qui n'existe pas dans le wiki.
-export const SUJETS_WIKI: readonly SujetWiki[] = [
-  {
-    id: 'psychosocial',
-    titre: 'SST psychosociale',
-    exemples: 'RPS, Karasek, Siegrist, détresse, FIFO, reconnaissance',
-    articles: 320,
-    chemin: 'w/psychosocial/index.html',
-  },
-  {
-    id: 'legislation',
-    titre: 'Recueil législatif',
-    exemples: 'Lois, règlements, article par article, jurisprudence',
-    articles: 3327,
-    chemin: 'w/legislation/00-accueil/00-accueil.html',
-  },
-  {
-    id: 'ergonomie',
-    titre: 'Ergonomie',
-    exemples: 'TMS, manutention, postures, vibrations, confort thermique',
-    articles: 66,
-    chemin: 'w/ergonomie/index.html',
-  },
-  {
-    id: 'hygiene',
-    titre: 'Hygiène industrielle',
-    exemples: 'Bruit, poussières, diesel, ventilation, chaleur',
-    articles: 72,
-    chemin: 'w/hygiene/index.html',
-  },
-  {
-    id: 'securite',
-    titre: 'Sécurité industrielle',
-    exemples: 'Cadenassage, espaces clos, hauteur, explosifs, machines',
-    articles: 66,
-    chemin: 'w/securite/index.html',
-  },
-  {
-    id: 'toxicologie',
-    titre: 'Toxicologie',
-    exemples: 'Solvants, métaux, amiante, silice, voies d’exposition',
-    articles: 50,
-    chemin: 'w/toxicologie/index.html',
-  },
-  {
-    id: 'droit-travail',
-    titre: 'Droit du travail',
-    exemples: 'Cadre légal, droits du travailleur, LSST, LATMP, LMRSST',
-    articles: 39,
-    chemin: 'w/droit-travail/index.html',
-  },
-];
-
 export function application(id: string): Application | undefined {
   return APPLICATIONS.find((app) => app.id === id);
-}
-
-// Chaque sujet mène droit dans le wiki : l'adresse est construite à partir
-// de celle de l'application, jamais écrite en double.
-export function sujetsWiki(): readonly (SujetWiki & { url: string })[] {
-  const wiki = application('wiki');
-  if (!wiki) return [];
-  return SUJETS_WIKI.map((sujet) => ({
-    ...sujet,
-    url: new URL(sujet.chemin, wiki.url).toString(),
-  }));
-}
-
-// Espace insécable tous les trois chiffres, sans dépendre d'ICU au build.
-export function nombre(valeur: number): string {
-  return valeur.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-}
-
-export function pagesWiki(): number {
-  return SUJETS_WIKI.reduce((total, sujet) => total + sujet.articles, 0);
 }
 
 export function applicationsCollection(

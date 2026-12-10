@@ -7,13 +7,14 @@ const dossier = resolve('dist/client/Portail-Applications');
 const APPS = [
   'tms',
   'bruit',
-  'wiki',
   'rodbot',
   'procedures',
   'visite',
+  'chantier',
+  'pieces',
 ];
 const PAGES = [
-  ['', 'Les six applications'],
+  ['', 'Les sept applications'],
   ['applications/', 'Applications'],
   ['recherche/', 'Rechercher'],
   ...APPS.map((id) => [`app/${id}/`, null]),
@@ -76,7 +77,7 @@ const liste = sansScript(lu('applications/'));
 assert.equal(
   (liste.match(/class="rangee"/g) ?? []).length,
   APPS.length,
-  'six rangées',
+  'sept rangées',
 );
 assert.ok(
   !liste.includes('frankyray21.github.io'),
@@ -92,8 +93,8 @@ for (const id of APPS) {
     ...fiche.matchAll(/href="(https:\/\/frankyray21\.github\.io\/[^"]+)"/g),
   ];
   assert.ok(ouvre.length >= 1, `aucune ouverture : ${id}`);
-  // Une fiche peut pointer profond dans SON application (les sujets du
-  // wiki), mais jamais vers une autre : tous ses liens publics doivent
+  // Une fiche peut pointer profond dans SON application (un sujet, un
+  // équipement), mais jamais vers une autre : tous ses liens publics doivent
   // partir de l'adresse que son bouton « Ouvrir » annonce.
   const bouton = fiche.match(/class="ouvrir"[^>]*href="([^"]+)"/) ??
     fiche.match(/href="([^"]+)"[^>]*class="ouvrir"/);
@@ -114,30 +115,19 @@ for (const id of APPS) {
   assert.ok(fiche.includes('class="ouvrir"'), `bouton Ouvrir : ${id}`);
 }
 
-// Le fond documentaire : les sept sujets du wiki doivent être offerts sur
-// l'accueil et sur la fiche, et mener dans le wiki, pas ailleurs.
-const SUJETS = [
-  'w/psychosocial/',
-  'w/legislation/',
-  'w/ergonomie/',
-  'w/hygiene/',
-  'w/securite/',
-  'w/toxicologie/',
-  'w/droit-travail/',
-];
-for (const ou of ['', 'app/wiki/']) {
-  const page = sansScript(lu(ou));
-  for (const sujet of SUJETS)
-    assert.ok(
-      page.includes(`https://frankyray21.github.io/wiki-sst-mines/${sujet}`),
-      `sujet du wiki absent de ${ou || '(accueil)'} : ${sujet}`,
-    );
-  assert.equal(
-    (page.match(/class="sujets__titre"/g) ?? []).length,
-    SUJETS.length,
-    `sept sujets attendus sur ${ou || '(accueil)'}`,
-  );
+// Pièces 3D : ses équipements sont rangés en deux secteurs, DD et ITH.
+{
+  const fiche = sansScript(lu('app/pieces/'));
+  for (const secteur of ['Forage au diamant (DD)', 'Forage ITH'])
+    assert.ok(fiche.includes(`>${secteur}<`), `secteur absent : ${secteur}`);
 }
+
+// Le wiki a quitté le portail : plus aucune page ne doit y mener.
+for (const [chemin] of PAGES)
+  assert.ok(
+    !lu(chemin).includes('wiki-sst-mines'),
+    `lien vers le wiki sur ${chemin || '(accueil)'}`,
+  );
 
 // Application installable : le manifeste, les icônes et le service worker
 // doivent être là, cohérents, et tout porter le chemin de base.
@@ -236,5 +226,5 @@ assert.ok(
   ),
 );
 console.log(
-  `Export vérifié : ${PAGES.length} pages, ${APPS.length} fiches, ${SUJETS.length} sujets du wiki, ${logos.length} logos, ${qr.length} codes QR, ${captures.length} captures, ${ressources.size} ressources locales, application installable (${precache.length} fichiers hors ligne).`,
+  `Export vérifié : ${PAGES.length} pages, ${APPS.length} fiches, ${logos.length} logos, ${qr.length} codes QR, ${captures.length} captures, ${ressources.size} ressources locales, application installable (${precache.length} fichiers hors ligne).`,
 );

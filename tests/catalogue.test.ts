@@ -8,14 +8,27 @@ import {
   applicationsCollection,
   captures,
   logo,
-  nombre,
-  pagesWiki,
-  sujetsWiki,
 } from '../lib/catalogue.ts';
 
-await test('les six applications ont un identifiant unique', () => {
-  assert.equal(APPLICATIONS.length, 6);
-  assert.equal(new Set(APPLICATIONS.map((app) => app.id)).size, 6);
+await test('les sept applications ont un identifiant unique', () => {
+  assert.equal(APPLICATIONS.length, 7);
+  assert.equal(new Set(APPLICATIONS.map((app) => app.id)).size, 7);
+});
+await test('le wiki n’est plus au catalogue', () => {
+  assert.equal(application('wiki'), undefined);
+  assert.ok(!APPLICATIONS.some((app) => app.url.includes('wiki-sst-mines')));
+});
+await test('les secteurs annoncés ont chacun leurs équipements', () => {
+  for (const app of APPLICATIONS)
+    for (const secteur of app.secteurs ?? []) {
+      assert.ok(secteur.titre.trim(), `secteur sans titre : ${app.id}`);
+      assert.ok(secteur.equipements.length >= 2, `secteur mince : ${app.id}`);
+    }
+  const pieces = application('pieces');
+  assert.deepEqual(
+    pieces?.secteurs?.map((secteur) => secteur.titre),
+    ['Forage au diamant (DD)', 'Forage ITH'],
+  );
 });
 await test('les destinations sont des pages HTTPS publiques du propriétaire', () => {
   for (const app of APPLICATIONS) {
@@ -105,38 +118,6 @@ await test('chaque capture annoncée existe vraiment', () => {
         `capture manquante : ${image}`,
       );
   }
-});
-await test('les sujets du wiki mènent tous dans le wiki', () => {
-  const sujets = sujetsWiki();
-  assert.equal(sujets.length, 7);
-  assert.equal(new Set(sujets.map((sujet) => sujet.id)).size, sujets.length);
-  const wiki = application('wiki');
-  assert.ok(wiki);
-  for (const sujet of sujets) {
-    assert.ok(sujet.titre.trim(), `titre vide : ${sujet.id}`);
-    assert.ok(sujet.exemples.trim().length > 15, `exemples minces : ${sujet.id}`);
-    assert.ok(
-      Number.isInteger(sujet.articles) && sujet.articles > 0,
-      `compte d’articles invalide : ${sujet.id}`,
-    );
-    const url = new URL(sujet.url);
-    assert.equal(url.protocol, 'https:');
-    assert.equal(url.hostname, 'frankyray21.github.io');
-    assert.ok(
-      sujet.url.startsWith(wiki.url),
-      `le sujet sort du wiki : ${sujet.url}`,
-    );
-  }
-});
-await test('le total des sujets est celui qu’annonce le wiki', () => {
-  // Le portail du wiki affiche 3 940 pages ; nos sept disciplines doivent
-  // retomber sur ce total, sinon l'une d'elles a bougé.
-  assert.equal(pagesWiki(), 3940);
-});
-await test('les nombres sont écrits avec une espace insécable', () => {
-  assert.equal(nombre(3940), '3\u00a0940');
-  assert.equal(nombre(320), '320');
-  assert.equal(nombre(3327), '3\u00a0327');
 });
 await test('le manifeste parle du même chemin de base que le code', async () => {
   const { BASE_PATH } = await import('../lib/base.ts');
