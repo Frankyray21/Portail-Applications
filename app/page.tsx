@@ -4,9 +4,6 @@ import { URL_PUBLIQUE, ressource } from '@/lib/base';
 import {
   APPLICATIONS,
   VERIFICATION_LIENS,
-  nombre,
-  pagesWiki,
-  sujetsWiki,
 } from '@/lib/catalogue';
 import { Emporter } from './emporter';
 import { Icone } from './icone';
@@ -26,7 +23,7 @@ export default function Decouvrir() {
       <main id="contenu" className="page" tabIndex={-1}>
         <section className="essentiels" aria-labelledby="titre-essentiels">
           <div className="essentiels__tete">
-            <h1 id="titre-essentiels">Les six applications</h1>
+            <h1 id="titre-essentiels">Les sept applications</h1>
             <Link href="/applications/" className="lien-rouge">
               Voir par collection
               <ChevronRight size={18} aria-hidden="true" />
@@ -63,35 +60,6 @@ export default function Decouvrir() {
           </ul>
         </section>
 
-        <section className="fonds" aria-labelledby="titre-fonds">
-          <h2 id="titre-fonds">Le fond documentaire</h2>
-          <p className="fonds__lede">
-            Le WIKI SST — Mines réunit {nombre(pagesWiki())} pages en sept
-            disciplines. Chaque sujet s’ouvre droit dans le wiki, ou{' '}
-            <Link href="/app/wiki/" className="lien-rouge">
-              voyez d’abord sa fiche
-            </Link>
-            .
-          </p>
-          <ul className="sujets">
-            {sujetsWiki().map((sujet) => (
-              <li key={sujet.id}>
-                <a href={sujet.url} target="_blank" rel="noopener noreferrer">
-                  <span className="sujets__titre">
-                    {sujet.titre}
-                    <span className="sr-only"> (nouvel onglet)</span>
-                  </span>
-                  <span className="sujets__exemples">{sujet.exemples}</span>
-                  <span className="sujets__compte">
-                    {nombre(sujet.articles)} articles
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <Emporter />
 
         <section className="afficher" aria-labelledby="titre-afficher">
@@ -113,7 +81,7 @@ export default function Decouvrir() {
 
         <aside className="mention" aria-label="À propos de ce portail">
           <p>
-            Six outils de travail, réunis ici pour les retrouver vite. Ils ne
+            Sept outils de travail, réunis ici pour les retrouver vite. Ils ne
             remplacent ni les procédures officielles de votre employeur, ni un
             avis professionnel.
           </p>

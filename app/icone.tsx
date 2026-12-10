@@ -2,8 +2,9 @@ import {
   Accessibility,
   AudioLines,
   Box,
+  Boxes,
   ClipboardList,
-  ShieldCheck,
+  HardHat,
   Wrench,
 } from 'lucide-react';
 import { ressource } from '@/lib/base';
@@ -15,8 +16,9 @@ const PLAQUES = {
   bruit: AudioLines,
   rodbot: Wrench,
   procedures: ClipboardList,
-  wiki: ShieldCheck,
   visite: Box,
+  chantier: HardHat,
+  pieces: Boxes,
 };
 
 export function Icone({

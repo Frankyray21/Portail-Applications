@@ -6,8 +6,6 @@ import {
   APPLICATIONS,
   application,
   captures,
-  nombre,
-  sujetsWiki,
 } from '@/lib/catalogue';
 import { StoreShell } from '../../store-shell';
 import { Icone } from '../../icone';
@@ -100,26 +98,21 @@ export default async function Fiche({
           </ul>
         </section>
 
-        {app.id === 'wiki' ? (
-          <section className="bloc" aria-labelledby="titre-sujets">
-            <h2 id="titre-sujets">Les sujets</h2>
-            <ul className="sujets">
-              {sujetsWiki().map((sujet) => (
-                <li key={sujet.id}>
-                  <a href={sujet.url} target="_blank" rel="noopener noreferrer">
-                    <span className="sujets__titre">
-                      {sujet.titre}
-                      <span className="sr-only"> (nouvel onglet)</span>
-                    </span>
-                    <span className="sujets__exemples">{sujet.exemples}</span>
-                    <span className="sujets__compte">
-                      {nombre(sujet.articles)} articles
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
-                  </a>
-                </li>
+        {app.secteurs ? (
+          <section className="bloc" aria-labelledby="titre-secteurs">
+            <h2 id="titre-secteurs">Les équipements, par secteur</h2>
+            <div className="secteurs">
+              {app.secteurs.map((secteur) => (
+                <section key={secteur.titre} className="secteur">
+                  <h3>{secteur.titre}</h3>
+                  <ul className="contenu">
+                    {secteur.equipements.map((equipement) => (
+                      <li key={equipement}>{equipement}</li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
           </section>
         ) : null}
 

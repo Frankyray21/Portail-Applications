@@ -41,6 +41,10 @@ export function Recherche() {
             app.resume,
             ...app.tags,
             ...app.contenu,
+            ...(app.secteurs ?? []).flatMap((secteur) => [
+              secteur.titre,
+              ...secteur.equipements,
+            ]),
             COLLECTIONS.find((c) => c.id === app.collection)?.title ?? '',
           ].join(' '),
         ),
