@@ -1,23 +1,23 @@
 // Généré par scripts/build-sw.mjs — ne pas modifier à la main.
-const CACHE = 'portail-sst-b09d9fef9016';
+const CACHE = 'portail-sst-0bdc99cad617';
 const BASE = "/Portail-Applications/";
 const PRECACHE = [
-  "/Portail-Applications/_next/static/9f6b4959-72e2-48fa-acf3-87aba435d6e1/_buildManifest.js",
-  "/Portail-Applications/_next/static/9f6b4959-72e2-48fa-acf3-87aba435d6e1/_ssgManifest.js",
+  "/Portail-Applications/_next/static/bfa64038-3a08-430e-b726-07a2fc4e2717/_buildManifest.js",
+  "/Portail-Applications/_next/static/bfa64038-3a08-430e-b726-07a2fc4e2717/_ssgManifest.js",
   "/Portail-Applications/_next/static/chunks/Icon-jpk45vUa.js",
   "/Portail-Applications/_next/static/chunks/base-CzHLMv67.js",
   "/Portail-Applications/_next/static/chunks/createLucideIcon-C0Hk8rLa.js",
   "/Portail-Applications/_next/static/chunks/framework-DTZGTDtF.js",
-  "/Portail-Applications/_next/static/chunks/hybrid-client-route-owner-DSLU8s1B.js",
-  "/Portail-Applications/_next/static/chunks/index-DNf80z0z.js",
+  "/Portail-Applications/_next/static/chunks/hybrid-client-route-owner-B3XpeWEU.js",
+  "/Portail-Applications/_next/static/chunks/index-CTAIhDLO.js",
   "/Portail-Applications/_next/static/chunks/installer-mxA_jDq1.js",
-  "/Portail-Applications/_next/static/chunks/layout-segment-context-BDyCTO--.js",
-  "/Portail-Applications/_next/static/chunks/link-Bk-fWRX8.js",
+  "/Portail-Applications/_next/static/chunks/layout-segment-context-Bv0Sqe0j.js",
+  "/Portail-Applications/_next/static/chunks/link-D9XeF7GT.js",
   "/Portail-Applications/_next/static/chunks/query-DugiHe4Q.js",
-  "/Portail-Applications/_next/static/chunks/recherche-VukiOxOa.js",
+  "/Portail-Applications/_next/static/chunks/recherche-CzMvRAVF.js",
   "/Portail-Applications/_next/static/chunks/rolldown-runtime-hePW80VL.js",
   "/Portail-Applications/_next/static/chunks/theme-CurTP_N7.js",
-  "/Portail-Applications/_next/static/chunks/vinext-NV8nZ5EJ.js",
+  "/Portail-Applications/_next/static/chunks/vinext-BWe5xmYI.js",
   "/Portail-Applications/_next/static/css/index.DrWyYoOc.css",
   "/Portail-Applications/_next/static/media/AtkinsonHyperlegibleNext.BcXVPD7q.woff2",
   "/Portail-Applications/_next/static/media/HeptaSlab-800.DbfWV3Kq.woff2",
