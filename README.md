@@ -207,6 +207,14 @@ Avant de déployer, relever la release :
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
 
+## Version 1.22.0
+
+- **Pièces 3D** : l'application n'affiche plus que ses équipements de
+  forage, rangés en DD et en ITH, sans les outils. La fiche suit la même
+  liste, relevée dans l'application : la Sandvik DU311 et les compresseurs
+  R-55 entrent côté ITH ; le plancher DD, le train de forage et le matériel
+  de la place de travail en sortent.
+
 ## Version 1.21.0
 
 - **Bruit et RodBot LP retirés**, à la demande : leurs fiches, captures,
