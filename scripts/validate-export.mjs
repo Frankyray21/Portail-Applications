@@ -114,7 +114,7 @@ for (const id of APPS) {
   assert.ok(fiche.includes('class="ouvrir"'), `bouton Ouvrir : ${id}`);
 }
 
-// Pièces 3D : ses équipements sont rangés en deux secteurs, DD et ITH.
+// Catalogue équipement 3D : ses équipements sont rangés en deux secteurs, DD et ITH.
 {
   const fiche = sansScript(lu('app/pieces/'));
   for (const secteur of ['Forage au diamant (DD)', 'Forage ITH'])

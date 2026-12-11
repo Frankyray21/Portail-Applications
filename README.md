@@ -13,7 +13,7 @@ fiches.
 ## Collections
 
 - **Prévention & découverte** : Prévention des TMS.
-- **Forage & procédures** : Procédures de forage MRI, Visite du plancher, Chantier Cubex ITH, Pièces 3D, Simulation.
+- **Forage & procédures** : Procédures de forage MRI, Visite du plancher, Chantier Cubex ITH, Catalogue équipement 3D, Simulation.
 
 Aucune note, aucune étoile, aucun avis, aucun compteur de téléchargement,
 aucun classement : rien de tout cela n’existe, donc rien de tout cela n’est
@@ -21,7 +21,7 @@ affiché. Un test du catalogue et le validateur d’export le vérifient à chaq
 construction.
 
 Les URL publiques des applications ont été vérifiées le 16 novembre 2026 ;
-celles de Chantier Cubex ITH et de Pièces 3D sont relevées sur leur dépôt
+celles de Chantier Cubex ITH et du Catalogue équipement 3D (ex-Pièces 3D) sont relevées sur leur dépôt
 le 9 décembre 2026.
 Aucun dépôt privé n’est affiché. Pas de mesure d’audience, de compte ou de
 stockage partagé ajouté au portail. Chaque application garde son fonctionnement.
@@ -206,6 +206,15 @@ Avant de déployer, relever la release :
 ```sh
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
+
+## Version 1.25.0
+
+- **Pièces 3D devient « Catalogue équipement 3D »**, à la demande : même nom
+  que son APK Android et son app pour ordinateur. Le nom change sur la fiche,
+  l'accueil et la recherche ; l'adresse (`pieces-3d/`) et le dépôt restent,
+  pour ne casser aucun lien.
+- La première capture de Simulation est reprise : son en-tête portait
+  l'ancien nom.
 
 ## Version 1.24.0
 

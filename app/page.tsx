@@ -35,7 +35,7 @@ export default function Decouvrir() {
                 <Icone id={app.id} color={app.color} />
                 <h2 className="tuile__nom">
                   {/* Le lien ne porte que le nom, pour que la synthèse
-                      vocale annonce « Pièces 3D » et non tout le paragraphe ;
+                      vocale annonce « Catalogue équipement 3D » et non tout le paragraphe ;
                       la feuille de style l'étire ensuite sur toute la
                       tuile, qui devient cliquable d'un bout à l'autre. */}
                   <a

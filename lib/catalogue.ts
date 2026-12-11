@@ -171,7 +171,7 @@ collection: 'forage',
   },
   {
     id: 'pieces',
-    title: 'Pièces 3D',
+    title: 'Catalogue équipement 3D',
     subtitle: 'Les équipements en 3D éclatée',
     description:
       'Les foreuses et les équipements de forage en 3D éclatée, d’après leurs manuels de pièces, par secteur : DD et ITH.',
@@ -220,7 +220,7 @@ collection: 'forage',
     description:
       'Simulateur d’opérateur des foreuses Sandvik DU, panneaux du compresseur R-55 et du surcompresseur, jeu Chantier Cubex ITH.',
     resume:
-      'La partie de Pièces 3D qui se pilote, séparée du catalogue : le simulateur d’opérateur des foreuses Sandvik DU, et les panneaux de commande du compresseur R-55 et du surcompresseur R-55 Booster, simulés sur leur modèle 3D. Le jeu Chantier Cubex ITH y est rattaché.',
+      'La partie qui se pilote, séparée du Catalogue équipement 3D : le simulateur d’opérateur des foreuses Sandvik DU, et les panneaux de commande du compresseur R-55 et du surcompresseur R-55 Booster, simulés sur leur modèle 3D. Le jeu Chantier Cubex ITH y est rattaché.',
     contenu: [
       'Simulateur d’opérateur DU : console ERIS, déplacement, mise en place du mât et forage',
       'Scénarios guidés et démonstration complète, utilisable sans réseau sous terre',
