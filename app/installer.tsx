@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { Check, Download, Share } from 'lucide-react';
 import { ressource } from '@/lib/base';
 
@@ -9,7 +9,7 @@ interface InvitationInstallation extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-type Etat = 'installee' | 'ios' | 'autre';
+type Etat = 'installee' | 'ios' | 'mac' | 'autre';
 
 const REQUETE_AUTONOME = '(display-mode: standalone)';
 
@@ -30,11 +30,15 @@ function lireEtat(): Etat {
     (navigator as unknown as { standalone?: boolean }).standalone === true;
   if (autonome) return 'installee';
   const agent = navigator.userAgent;
-  const iOS =
-    /iphone|ipad|ipod/i.test(agent) &&
-    /safari/i.test(agent) &&
-    !/crios|fxios/i.test(agent);
-  return iOS ? 'ios' : 'autre';
+  const safari =
+    /safari/i.test(agent) && !/chrome|chromium|crios|fxios|edg|firefox/i.test(agent);
+  if (!safari) return 'autre';
+  // L'iPad se dit « Macintosh » depuis iPadOS 13 : seul l'écran tactile
+  // le distingue d'un vrai Mac.
+  const tactile = navigator.maxTouchPoints > 1;
+  if (/iphone|ipad|ipod/i.test(agent) || (/macintosh/i.test(agent) && tactile))
+    return 'ios';
+  return /macintosh/i.test(agent) ? 'mac' : 'autre';
 }
 
 function sAbonner(prevenir: () => void) {
@@ -45,6 +49,51 @@ function sAbonner(prevenir: () => void) {
     requete.removeEventListener('change', prevenir);
     window.removeEventListener('appinstalled', prevenir);
   };
+}
+
+// L'invitation du navigateur n'arrive qu'une fois, et deux boutons la
+// partagent (bandeau et accueil) : elle est gardée ici, hors de React,
+// écoutée dès le chargement du module pour ne pas la manquer si elle
+// précède l'hydratation.
+let invitation: InvitationInstallation | null = null;
+const ecouteurs = new Set<() => void>();
+const prevenirTous = () => ecouteurs.forEach((prevenir) => prevenir());
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (evenement) => {
+    evenement.preventDefault();
+    invitation = evenement as InvitationInstallation;
+    prevenirTous();
+  });
+  window.addEventListener('appinstalled', () => {
+    invitation = null;
+    prevenirTous();
+  });
+}
+
+function sAbonnerInvitation(prevenir: () => void) {
+  ecouteurs.add(prevenir);
+  return () => {
+    ecouteurs.delete(prevenir);
+  };
+}
+
+function useInvitation() {
+  const presente = useSyncExternalStore(
+    sAbonnerInvitation,
+    () => invitation,
+    () => null,
+  );
+  const installer = useCallback(async () => {
+    const courante = invitation;
+    if (!courante) return;
+    await courante.prompt();
+    await courante.userChoice;
+    // Acceptée ou refusée, une invitation ne sert qu'une fois.
+    invitation = null;
+    prevenirTous();
+  }, []);
+  return { presente, installer };
 }
 
 // Le service worker sert deux choses : rendre le portail installable, et
@@ -72,30 +121,7 @@ export function BoutonInstaller() {
   // Rendu serveur : « installée », donc rien. Le client recalcule ensuite,
   // sans écart d'hydratation.
   const etat = useSyncExternalStore(sAbonner, lireEtat, () => 'installee');
-  const [invitation, setInvitation] = useState<InvitationInstallation | null>(
-    null,
-  );
-
-  useEffect(() => {
-    const capter = (evenement: Event) => {
-      evenement.preventDefault();
-      setInvitation(evenement as InvitationInstallation);
-    };
-    const oublier = () => setInvitation(null);
-    window.addEventListener('beforeinstallprompt', capter);
-    window.addEventListener('appinstalled', oublier);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', capter);
-      window.removeEventListener('appinstalled', oublier);
-    };
-  }, []);
-
-  const installer = useCallback(async () => {
-    if (!invitation) return;
-    await invitation.prompt();
-    await invitation.userChoice;
-    setInvitation(null);
-  }, [invitation]);
+  const { presente, installer } = useInvitation();
 
   if (etat === 'installee') {
     return (
@@ -106,7 +132,7 @@ export function BoutonInstaller() {
     );
   }
 
-  if (invitation) {
+  if (presente) {
     return (
       <p className="installer">
         <button type="button" onClick={installer}>
@@ -129,16 +155,51 @@ export function BoutonInstaller() {
     );
   }
 
+  // Safari sur Mac (macOS Sonoma et après) installe par le menu Fichier.
+  if (etat === 'mac') {
+    return (
+      <p className="installer installer--geste">
+        <Download size={18} aria-hidden="true" />
+        <span>
+          Dans Safari, ouvrez le menu <strong>Fichier</strong>, puis{' '}
+          <strong>Ajouter au Dock</strong>.
+        </span>
+      </p>
+    );
+  }
+
   // Firefox et les navigateurs qui ne donnent pas l'invitation : le menu
   // reste le seul chemin, autant le nommer.
   return (
     <p className="installer installer--geste">
       <Download size={18} aria-hidden="true" />
       <span>
-        Ouvrez le menu du navigateur, puis{' '}
+        Sur ordinateur, avec Chrome ou Edge, cliquez sur l’icône{' '}
+        <strong>Installer</strong> au bout de la barre d’adresse. Sur
+        téléphone, ouvrez le menu du navigateur, puis{' '}
         <strong>Installer l’application</strong> ou{' '}
         <strong>Ajouter à l’écran d’accueil</strong>.
       </span>
     </p>
+  );
+}
+
+// Le même geste dans le bandeau, sur toutes les pages : sur ordinateur, le
+// bas de l'accueil est loin. Il n'apparaît que lorsque le navigateur a donné
+// l'invitation, donc jamais sans JavaScript ni une fois le portail installé.
+export function InstallerBandeau() {
+  const { presente, installer } = useInvitation();
+  if (!presente) return null;
+  return (
+    <button
+      type="button"
+      className="installer-bandeau"
+      onClick={installer}
+      aria-label="Installer le portail"
+      title="Installer le portail sur cet appareil"
+    >
+      <Download size={20} aria-hidden="true" />
+      <span aria-hidden="true">Installer</span>
+    </button>
   );
 }

@@ -11,7 +11,8 @@ export function Emporter() {
       <h2 id="titre-emporter">Emporter le portail</h2>
       <p className="emporter__lede">
         <WifiOff size={17} aria-hidden="true" />
-        Une fois installé, le portail s’ouvre depuis l’écran d’accueil et reste
+        Une fois installé, le portail s’ouvre dans sa propre fenêtre, depuis
+        l’écran d’accueil du téléphone ou le bureau de l’ordinateur, et reste
         consultable sous terre, sans signal.
       </p>
 

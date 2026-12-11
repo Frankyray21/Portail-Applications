@@ -207,6 +207,19 @@ Avant de déployer, relever la release :
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
 
+## Version 1.24.0
+
+- **Le portail s'installe sur ordinateur**, à la demande. Il l'était déjà
+  techniquement (Chrome de bureau n'y relève aucun obstacle), mais le
+  bouton n'était qu'au bas de l'accueil. Dès que Chrome ou Edge offre
+  l'installation, un bouton **Installer** apparaît dans le bandeau, sur
+  toutes les pages (à partir de 901 px ; sur téléphone, la carte
+  « Emporter le portail » garde le sien). Les deux boutons partagent la
+  même invitation du navigateur.
+- Le geste est décrit pour chaque cas : icône de la barre d'adresse sur
+  Chrome et Edge de bureau, **Fichier › Ajouter au Dock** dans Safari sur
+  Mac, et l'iPad (qui se dit « Macintosh ») est reconnu comme un iPhone.
+
 ## Version 1.23.0
 
 - **Simulation** entre au catalogue, séparée de Pièces 3D à la demande :

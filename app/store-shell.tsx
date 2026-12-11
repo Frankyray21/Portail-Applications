@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ArrowUpRight, House, LayoutGrid, Search } from 'lucide-react';
 import { ressource } from '@/lib/base';
 import { APPLICATIONS } from '@/lib/catalogue';
-import { ServiceWorker } from './installer';
+import { InstallerBandeau, ServiceWorker } from './installer';
 import { Theme } from './theme';
 
 export type Onglet = 'decouvrir' | 'applications' | 'recherche';
@@ -89,6 +89,7 @@ export function StoreShell({
               ))}
             </ul>
           </nav>
+          <InstallerBandeau />
           <Theme />
         </div>
       </header>
@@ -98,7 +99,7 @@ export function StoreShell({
         <footer className="pied">
           <ServiceWorker />
           <p>
-            Portail SST 1.23 · {APPLICATIONS.length} applications.{' '}
+            Portail SST 1.24 · {APPLICATIONS.length} applications.{' '}
             <a href={DEPOT_PORTAIL} target="_blank" rel="noopener noreferrer">
               Le code source du portail
               <ArrowUpRight size={15} aria-hidden="true" />

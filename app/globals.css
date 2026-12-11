@@ -343,6 +343,73 @@ h3 {
   outline: 3px solid var(--rouge-clair);
   outline-offset: 2px;
 }
+/* Installer, dans le bandeau : n'existe que lorsque le navigateur a donné
+   l'invitation. Contour comme le bouton de thème, pour ne pas disputer au
+   rouge des tuiles le rôle de l'action principale. Texte --noir-texte
+   (17,1:1 sur la coquille), pictogramme --rouge-clair (5,6:1). */
+.installer-bandeau {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  margin: auto 0;
+  padding: 0 16px;
+  border: 1px solid var(--noir-filet);
+  border-radius: 999px;
+  background: none;
+  color: var(--noir-texte);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 120ms ease-out;
+}
+.installer-bandeau svg {
+  color: var(--rouge-clair);
+}
+.installer-bandeau:hover {
+  border-color: var(--noir-texte-doux);
+}
+.installer-bandeau:focus-visible {
+  outline: 3px solid var(--rouge-clair);
+  outline-offset: 2px;
+}
+/* Sur téléphone, le bandeau n'a pas la place : la carte « Emporter le
+   portail » de l'accueil porte le même bouton. */
+@media (max-width: 900px) {
+  .installer-bandeau {
+    display: none;
+  }
+}
+/* Là où la place manque, le pictogramme seul ; le nom reste lu. */
+@media (max-width: 1100px) {
+  .installer-bandeau {
+    width: 44px;
+    padding: 0;
+  }
+  .installer-bandeau span {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .installer-bandeau {
+    min-width: 48px;
+    height: 48px;
+  }
+}
+@media (pointer: coarse) and (max-width: 1100px) {
+  .installer-bandeau {
+    width: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .installer-bandeau {
+    transition: none;
+  }
+}
 .onglets-haut ul {
   display: flex;
   height: 100%;
