@@ -10,7 +10,7 @@ import { Icone } from '../icone';
 
 export const metadata = {
   title: 'Applications · Portail SST — MRI',
-  description: 'Les cinq applications du portail, par collection.',
+  description: 'Les six applications du portail, par collection.',
 };
 
 export default function Applications() {
