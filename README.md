@@ -5,7 +5,7 @@ International. Chaque application a sa fiche :
 présentation, ce qu’elle contient, captures d’écran, et un bouton pour
 l’ouvrir. Le portail ne copie ni les données ni les comptes des applications.
 
-Deux onglets : **Découvrir** (les cinq applications) et **Applications**
+Deux onglets : **Découvrir** (les six applications) et **Applications**
 (le catalogue par collection). La recherche est un champ du bandeau, présent
 sur toutes les pages : elle filtre sur le nom, les thèmes et le contenu des
 fiches.
@@ -13,7 +13,7 @@ fiches.
 ## Collections
 
 - **Prévention & découverte** : Prévention des TMS.
-- **Forage & procédures** : Procédures de forage MRI, Visite du plancher, Chantier Cubex ITH, Pièces 3D.
+- **Forage & procédures** : Procédures de forage MRI, Visite du plancher, Chantier Cubex ITH, Pièces 3D, Simulation.
 
 Aucune note, aucune étoile, aucun avis, aucun compteur de téléchargement,
 aucun classement : rien de tout cela n’existe, donc rien de tout cela n’est
@@ -206,6 +206,16 @@ Avant de déployer, relever la release :
 ```sh
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
+
+## Version 1.23.0
+
+- **Simulation** entre au catalogue, séparée de Pièces 3D à la demande :
+  elle reste dans le dépôt pieces-3d, mais a sa propre page
+  (`pieces-3d/simulation/`) qui rassemble le simulateur d'opérateur DU et
+  les panneaux du compresseur R-55 et du surcompresseur. L'accueil du
+  catalogue n'y mène plus que par un lien. Fiche relevée dans
+  l'application, trois captures prises en la faisant tourner. Six
+  applications.
 
 ## Version 1.22.0
 

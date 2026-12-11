@@ -19,7 +19,8 @@ export type IconeId =
   | 'procedures'
   | 'visite'
   | 'chantier'
-  | 'pieces';
+  | 'pieces'
+  | 'simulation';
 
 export interface Application {
   id: IconeId;
@@ -211,6 +212,30 @@ collection: 'forage',
     depot: 'https://github.com/Frankyray21/pieces-3d',
     color: 'teal',
     tags: ['3D', 'Équipement', 'Pièces'],
+  },
+  {
+    id: 'simulation',
+    title: 'Simulation',
+    subtitle: 'Les équipements qui se pilotent',
+    description:
+      'Simulateur d’opérateur des foreuses Sandvik DU, panneaux du compresseur R-55 et du surcompresseur, jeu Chantier Cubex ITH.',
+    resume:
+      'La partie de Pièces 3D qui se pilote, séparée du catalogue : le simulateur d’opérateur des foreuses Sandvik DU, et les panneaux de commande du compresseur R-55 et du surcompresseur R-55 Booster, simulés sur leur modèle 3D. Le jeu Chantier Cubex ITH y est rattaché.',
+    contenu: [
+      'Simulateur d’opérateur DU : console ERIS, déplacement, mise en place du mât et forage',
+      'Scénarios guidés et démonstration complète, utilisable sans réseau sous terre',
+      'Compresseur R-55 : cadrans et voyants vivants, cadenas, sectionneur, démarrage étoile-triangle, arrêt d’urgence',
+      'Surcompresseur R-55 Booster : entrée BP, sortie HP, purge, ligne d’air couplée au R-55',
+      'Scénarios notés et démonstration sur les panneaux des compresseurs',
+    ],
+    captures: 3,
+    logo: false,
+    installable: false,
+    collection: 'forage',
+    url: 'https://frankyray21.github.io/pieces-3d/simulation/',
+    depot: 'https://github.com/Frankyray21/pieces-3d',
+    color: 'navy',
+    tags: ['Simulation', 'Équipement', '3D'],
   },
 ];
 

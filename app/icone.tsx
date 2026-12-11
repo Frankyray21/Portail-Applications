@@ -3,6 +3,7 @@ import {
   Box,
   Boxes,
   ClipboardList,
+  Gauge,
   HardHat,
 } from 'lucide-react';
 import { ressource } from '@/lib/base';
@@ -15,6 +16,7 @@ const PLAQUES = {
   visite: Box,
   chantier: HardHat,
   pieces: Boxes,
+  simulation: Gauge,
 };
 
 export function Icone({

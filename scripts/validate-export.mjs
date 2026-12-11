@@ -10,9 +10,10 @@ const APPS = [
   'visite',
   'chantier',
   'pieces',
+  'simulation',
 ];
 const PAGES = [
-  ['', 'Les cinq applications'],
+  ['', 'Les six applications'],
   ['applications/', 'Applications'],
   ['recherche/', 'Rechercher'],
   ...APPS.map((id) => [`app/${id}/`, null]),
@@ -75,7 +76,7 @@ const liste = sansScript(lu('applications/'));
 assert.equal(
   (liste.match(/class="rangee"/g) ?? []).length,
   APPS.length,
-  'cinq rangées',
+  'six rangées',
 );
 assert.ok(
   !liste.includes('frankyray21.github.io'),
