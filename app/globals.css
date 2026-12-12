@@ -812,6 +812,11 @@ h3 {
 }
 .fiche__nom h1 {
   font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem);
+  /* « Autoévaluation » est plus large que la colonne à 320 px : on coupe
+     le mot (avec trait d'union là où le navigateur sait le faire) plutôt
+     que de faire déborder la page. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .fiche__nom p {
   margin-top: 6px;

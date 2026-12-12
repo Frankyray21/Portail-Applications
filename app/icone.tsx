@@ -2,6 +2,7 @@ import {
   Accessibility,
   Box,
   Boxes,
+  ClipboardCheck,
   ClipboardList,
   Gauge,
   HardHat,
@@ -12,6 +13,7 @@ import { application, logo, type IconeId } from '@/lib/catalogue';
 // Repli pour une application qui n'a pas encore de logo à elle.
 const PLAQUES = {
   tms: Accessibility,
+  autoeval: ClipboardCheck,
   procedures: ClipboardList,
   visite: Box,
   chantier: HardHat,

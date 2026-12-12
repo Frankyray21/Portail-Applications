@@ -10,9 +10,9 @@ import {
   logo,
 } from '../lib/catalogue.ts';
 
-await test('les six applications ont un identifiant unique', () => {
-  assert.equal(APPLICATIONS.length, 6);
-  assert.equal(new Set(APPLICATIONS.map((app) => app.id)).size, 6);
+await test('les sept applications ont un identifiant unique', () => {
+  assert.equal(APPLICATIONS.length, 7);
+  assert.equal(new Set(APPLICATIONS.map((app) => app.id)).size, 7);
 });
 await test('le wiki, Bruit et RodBot ne sont plus au catalogue', () => {
   for (const id of ['wiki', 'bruit', 'rodbot'])

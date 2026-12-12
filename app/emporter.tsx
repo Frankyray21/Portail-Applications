@@ -64,7 +64,7 @@ export function Emporter() {
               Catalogue équipement 3D pour Android
             </h3>
             <p>
-              L’APK du Catalogue équipement 3D, une des six applications :
+              L’APK du Catalogue équipement 3D, une des sept applications :
               il s’installe à part du portail et s’ouvre sans réseau, sur le
               catalogue.
             </p>

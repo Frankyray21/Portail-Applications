@@ -5,7 +5,7 @@ International. Chaque application a sa fiche :
 présentation, ce qu’elle contient, captures d’écran, et un bouton pour
 l’ouvrir. Le portail ne copie ni les données ni les comptes des applications.
 
-Deux onglets : **Découvrir** (les six applications) et **Applications**
+Deux onglets : **Découvrir** (les sept applications) et **Applications**
 (le catalogue par collection). La recherche est un champ du bandeau, présent
 sur toutes les pages : elle filtre sur le nom, les thèmes et le contenu des
 fiches.
@@ -206,6 +206,16 @@ Avant de déployer, relever la release :
 ```sh
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
+
+## Version 1.28.0
+
+- **Autoévaluation TMS ajoutée au portail**, dans la collection
+  Prévention, juste après Prévention des TMS. Elle vit dans le dépôt TMS
+  (`evaluation/`) mais s'installe à part, avec son propre manifeste : sa
+  fiche ouvre <https://frankyray21.github.io/TMS/evaluation/>. Résumé et
+  contenu relevés dans l'application, trois captures prises en la faisant
+  tourner, logo tiré de son icône. Le portail compte sept applications, et
+  l'accueil dit « Les sept applications ».
 
 ## Version 1.27.0
 

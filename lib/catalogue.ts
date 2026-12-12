@@ -16,6 +16,7 @@ export const COLLECTIONS = [
 export type CollectionId = (typeof COLLECTIONS)[number]['id'];
 export type IconeId =
   | 'tms'
+  | 'autoeval'
   | 'procedures'
   | 'visite'
   | 'chantier'
@@ -51,7 +52,8 @@ export interface Application {
    * Les deux premières ont été vérifiées sur leur branche publiée le
    * 21 septembre 2026, la visite du plancher le 16 novembre 2026, le
    * chantier Cubex ITH et Pièces 3D le 9 décembre 2026 (ni manifeste lié,
-   * ni icônes : ils ne s'installent pas depuis le navigateur).
+   * ni icônes : ils ne s'installent pas depuis le navigateur), l'Autoévaluation
+   * TMS le 12 décembre 2026 (manifeste propre à evaluation/).
    */
   installable: boolean;
   collection: CollectionId;
@@ -91,6 +93,33 @@ collection: 'prevention',
     depot: 'https://github.com/Frankyray21/TMS',
     color: 'blue',
     tags: ['Ergonomie', 'Formation'],
+  },
+  {
+    id: 'autoeval',
+    title: 'Autoévaluation TMS',
+    subtitle: 'Ton poste de travail',
+    description:
+      'Évaluer son poste en 2 minutes : niveau de risque de TMS, bilan, et plan d’action à signer.',
+    resume:
+      'On coche les contraintes présentes à son poste : effort, posture, cadence, froid, vibrations, fatigue. La jauge donne un niveau de risque de 0 à 100, le bilan montre les zones du corps sollicitées et quoi faire, puis on bâtit son plan d’action. Ce n’est pas un diagnostic : en cas de douleur, on en parle à son superviseur ou au comité SST.',
+    contenu: [
+      'Trois étapes : autoévaluation, mon bilan, mon plan',
+      'Dix-sept contraintes à cocher, du poste, du corps et de l’environnement',
+      'Une jauge de risque de 0 à 100, et les zones du corps à surveiller',
+      'Un bilan trié par priorité, avec les conseils par zone du corps',
+      'Mes moyens de contrôle : cocher ses mesures ou ajouter la sienne',
+      'Le plan signé, enregistré en PDF et envoyé à l’entreprise dès que le réseau revient',
+      'M’informer sur les TMS : définition, chiffres du Québec, corps et facteurs de risque',
+      'Utilisable hors ligne, en français et en anglais',
+    ],
+    captures: 3,
+    logo: true,
+    installable: true,
+    collection: 'prevention',
+    url: 'https://frankyray21.github.io/TMS/evaluation/',
+    depot: 'https://github.com/Frankyray21/TMS',
+    color: 'blue',
+    tags: ['Ergonomie', 'Autoévaluation'],
   },
   {
     id: 'procedures',
