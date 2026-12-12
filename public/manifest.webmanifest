@@ -16,6 +16,12 @@
     "productivity",
     "utilities"
   ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://frankyray21.github.io/Portail-Applications/manifest.webmanifest"
+    }
+  ],
   "icons": [
     {
       "src": "/Portail-Applications/icone-192.png",

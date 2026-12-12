@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { Check, Download, Share } from 'lucide-react';
 import { ressource } from '@/lib/base';
 
@@ -184,39 +184,96 @@ export function BoutonInstaller() {
   );
 }
 
-// Le même geste dans le bandeau, sur toutes les pages, téléphone compris.
-// Si le navigateur a donné l'invitation, le bouton la déclenche. Sinon
-// (iPhone, Firefox, invitation pas encore arrivée), il mène à la carte
-// « Emporter le portail » de l'accueil, qui décrit le geste pour cet
-// appareil et propose l'APK. Rien sans JavaScript (le rendu serveur se dit
-// « installée »), rien non plus une fois le portail installé.
+// Chrome ne donne l'invitation qu'après avoir vu le service worker prendre
+// la page : quelques secondes au premier passage. Un toucher arrivé avant
+// attend qu'elle vienne, sans dépasser la fenêtre où le geste de
+// l'utilisateur autorise encore prompt() (environ 5 s).
+function attendreInvitation(delai: number): Promise<InvitationInstallation | null> {
+  if (invitation) return Promise.resolve(invitation);
+  return new Promise((resoudre) => {
+    const fin = window.setTimeout(() => {
+      ecouteurs.delete(verifier);
+      resoudre(invitation);
+    }, delai);
+    function verifier() {
+      if (!invitation) return;
+      window.clearTimeout(fin);
+      ecouteurs.delete(verifier);
+      resoudre(invitation);
+    }
+    ecouteurs.add(verifier);
+  });
+}
+
+// Le portail déjà installé comme application : Chrome Android le dit à la
+// page elle-même (related_applications du manifeste pointe sur ce site).
+async function dejaInstalle(): Promise<boolean> {
+  const nav = navigator as unknown as {
+    getInstalledRelatedApps?: () => Promise<unknown[]>;
+  };
+  try {
+    return ((await nav.getInstalledRelatedApps?.()) ?? []).length > 0;
+  } catch {
+    return false;
+  }
+}
+
+// Le bouton Installer du bandeau, sur toutes les pages, téléphone compris.
+// Il installe pour de vrai dès que le navigateur le permet :
+// - invitation reçue : l'invite d'installation s'ouvre ;
+// - pas encore reçue : il l'attend un instant, puis l'ouvre ;
+// - Android sans invitation (navigateur intégré d'une autre app, qui
+//   n'installe rien) : il rouvre la page dans Chrome, où l'invite existe ;
+// - iPhone : Apple ne laisse aucune page installer, il mène au geste.
+// Rien sans JavaScript (le rendu serveur se dit « installée »), rien non
+// plus une fois le portail ouvert comme application.
 export function InstallerBandeau() {
   const etat = useSyncExternalStore(sAbonner, lireEtat, () => 'installee');
   const { presente, installer } = useInvitation();
-  if (presente) {
-    return (
+  const [attente, setAttente] = useState(false);
+  const [message, setMessage] = useState('');
+
+  const toucher = useCallback(async () => {
+    setMessage('');
+    if (presente) return installer();
+    if (etat === 'ios') {
+      window.location.href = ressource('/#emporter');
+      return;
+    }
+    setAttente(true);
+    const venue = await attendreInvitation(4000);
+    setAttente(false);
+    if (venue) return installer();
+    if (await dejaInstalle()) {
+      setMessage('Le portail est déjà installé : ouvrez-le depuis l’écran d’accueil.');
+      return;
+    }
+    if (/android/i.test(navigator.userAgent)) {
+      // Ouvre la même page dans Chrome, qui propose l'installation.
+      const adresse = window.location.href.replace(/^https?:\/\//, '');
+      window.location.href = `intent://${adresse}#Intent;scheme=https;package=com.android.chrome;end`;
+      return;
+    }
+    window.location.href = ressource('/#emporter');
+  }, [presente, installer, etat]);
+
+  if (etat === 'installee' && !presente) return null;
+  return (
+    <>
       <button
         type="button"
         className="installer-bandeau"
-        onClick={installer}
+        onClick={toucher}
         aria-label="Installer le portail"
         title="Installer le portail sur cet appareil"
+        aria-busy={attente}
       >
         <Download size={20} aria-hidden="true" />
-        <span aria-hidden="true">Installer</span>
+        <span aria-hidden="true">{attente ? 'Un instant…' : 'Installer'}</span>
       </button>
-    );
-  }
-  if (etat === 'installee') return null;
-  return (
-    <a
-      href={ressource('/#emporter')}
-      className="installer-bandeau"
-      aria-label="Installer le portail"
-      title="Installer le portail sur cet appareil"
-    >
-      <Download size={20} aria-hidden="true" />
-      <span aria-hidden="true">Installer</span>
-    </a>
+      {message && (
+        <output className="installer-bandeau__message">{message}</output>
+      )}
+    </>
   );
 }

@@ -368,6 +368,14 @@ h3 {
   cursor: pointer;
   transition: border-color 120ms ease-out;
 }
+.installer-bandeau__message {
+  display: block;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--noir-texte);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
 .installer-bandeau svg {
   color: var(--rouge-clair);
 }

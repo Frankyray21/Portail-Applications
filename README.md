@@ -207,6 +207,18 @@ Avant de déployer, relever la release :
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
 
+## Version 1.27.0
+
+- **Le bouton « Installer » installe pour de vrai sur Android**, au lieu
+  de mener aux explications. Touché avant que Chrome ait donné son
+  invitation, il l'attend quelques secondes puis ouvre l'invite. Ouvert
+  dans le navigateur intégré d'une autre app (qui n'installe rien), il
+  rouvre la page dans Chrome. Déjà installé, il le dit
+  (`getInstalledRelatedApps`, d'où `related_applications` dans le
+  manifeste).
+- Sur iPhone, rien ne change : Apple ne laisse aucune page installer, le
+  bouton mène au geste Partager, puis Sur l'écran d'accueil.
+
 ## Version 1.26.0
 
 - **Bouton « Installer » dans le bandeau, téléphone compris.** Sur Android
