@@ -364,6 +364,7 @@ h3 {
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 120ms ease-out;
 }
@@ -376,13 +377,6 @@ h3 {
 .installer-bandeau:focus-visible {
   outline: 3px solid var(--rouge-clair);
   outline-offset: 2px;
-}
-/* Sur téléphone, le bandeau n'a pas la place : la carte « Emporter le
-   portail » de l'accueil porte le même bouton. */
-@media (max-width: 900px) {
-  .installer-bandeau {
-    display: none;
-  }
 }
 /* Là où la place manque, le pictogramme seul ; le nom reste lu. */
 @media (max-width: 1100px) {
@@ -403,6 +397,18 @@ h3 {
 @media (pointer: coarse) and (max-width: 1100px) {
   .installer-bandeau {
     width: 48px;
+  }
+}
+/* Sur téléphone, le bouton a sa propre ligne avec celui du thème : la
+   place y est, le mot revient. Un pictogramme seul ne dirait pas assez
+   qu'il s'agit d'installer le portail. */
+@media (max-width: 900px) {
+  .installer-bandeau {
+    width: auto;
+    padding: 0 18px;
+  }
+  .installer-bandeau span {
+    display: inline;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -934,6 +940,12 @@ h3 {
   color: var(--encre-douce);
   line-height: 1.6;
   text-wrap: pretty;
+}
+.bloc .emporter__bouton {
+  margin-top: 16px;
+}
+.bloc .emporter__detail {
+  margin-top: 10px;
 }
 .installer-fiche strong {
   color: var(--encre);

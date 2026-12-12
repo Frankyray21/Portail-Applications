@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowUpRight, ChevronLeft, Code2 } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, Code2, Download } from 'lucide-react';
 import { ressource } from '@/lib/base';
 import {
   APPLICATIONS,
   application,
   captures,
 } from '@/lib/catalogue';
+import { APK_APPLICATIONS } from '@/lib/telechargement';
 import { StoreShell } from '../../store-shell';
 import { Icone } from '../../icone';
 
@@ -31,6 +32,7 @@ export default async function Fiche({
 }) {
   const app = application((await params).id);
   if (!app) notFound();
+  const apk = APK_APPLICATIONS[app.id];
   const images = captures(app);
   return (
     <StoreShell actif="applications">
@@ -145,6 +147,28 @@ export default async function Fiche({
               ouvrez-la, puis ajoutez-la depuis le menu du navigateur. Sur
               iPhone, c’est <strong>Partager</strong>, puis{' '}
               <strong>Sur l’écran d’accueil</strong>.
+            </p>
+          </section>
+        )}
+
+        {apk?.publie && (
+          <section className="bloc" aria-labelledby="titre-apk">
+            <h2 id="titre-apk">Sur Android</h2>
+            <p className="installer-fiche">
+              {app.title} existe aussi en application Android : tout son
+              contenu est dans le téléphone dès l’installation. À l’ouverture
+              du fichier, Android demande d’autoriser l’installation depuis
+              cette source.
+            </p>
+            <p className="emporter__bouton">
+              <a href={apk.fichier} download>
+                <Download size={18} aria-hidden="true" />
+                Télécharger l’APK
+              </a>
+            </p>
+            <p className="emporter__detail">
+              Version {apk.version} · {apk.taille} · mis en ligne le{' '}
+              {apk.date}
             </p>
           </section>
         )}

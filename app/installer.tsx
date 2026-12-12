@@ -184,22 +184,39 @@ export function BoutonInstaller() {
   );
 }
 
-// Le même geste dans le bandeau, sur toutes les pages : sur ordinateur, le
-// bas de l'accueil est loin. Il n'apparaît que lorsque le navigateur a donné
-// l'invitation, donc jamais sans JavaScript ni une fois le portail installé.
+// Le même geste dans le bandeau, sur toutes les pages, téléphone compris.
+// Si le navigateur a donné l'invitation, le bouton la déclenche. Sinon
+// (iPhone, Firefox, invitation pas encore arrivée), il mène à la carte
+// « Emporter le portail » de l'accueil, qui décrit le geste pour cet
+// appareil et propose l'APK. Rien sans JavaScript (le rendu serveur se dit
+// « installée »), rien non plus une fois le portail installé.
 export function InstallerBandeau() {
+  const etat = useSyncExternalStore(sAbonner, lireEtat, () => 'installee');
   const { presente, installer } = useInvitation();
-  if (!presente) return null;
+  if (presente) {
+    return (
+      <button
+        type="button"
+        className="installer-bandeau"
+        onClick={installer}
+        aria-label="Installer le portail"
+        title="Installer le portail sur cet appareil"
+      >
+        <Download size={20} aria-hidden="true" />
+        <span aria-hidden="true">Installer</span>
+      </button>
+    );
+  }
+  if (etat === 'installee') return null;
   return (
-    <button
-      type="button"
+    <a
+      href={ressource('/#emporter')}
       className="installer-bandeau"
-      onClick={installer}
       aria-label="Installer le portail"
       title="Installer le portail sur cet appareil"
     >
       <Download size={20} aria-hidden="true" />
       <span aria-hidden="true">Installer</span>
-    </button>
+    </a>
   );
 }

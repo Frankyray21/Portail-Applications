@@ -207,6 +207,21 @@ Avant de déployer, relever la release :
 node scripts/relever-apk.mjs      # écrit version, taille et date dans lib/telechargement.ts
 ```
 
+## Version 1.26.0
+
+- **Bouton « Installer » dans le bandeau, téléphone compris.** Sur Android
+  avec Chrome, il ouvre l'invite d'installation du navigateur. Ailleurs
+  (iPhone, Firefox, invite pas encore donnée), il mène à « Emporter le
+  portail » sur l'accueil, qui décrit le geste pour l'appareil (sur iPhone :
+  Partager, puis Sur l'écran d'accueil). Il disparaît une fois le portail
+  installé.
+- **L'APK du Catalogue équipement 3D** se télécharge depuis « Emporter le
+  portail » et depuis sa fiche (bloc « Sur Android »). Version, taille et
+  date sont relevées sur la release `apk` du dépôt `pieces-3d` par
+  `scripts/relever-apk.mjs`, comme celles de l'APK du portail.
+- `scripts/relever-apk.mjs` passe par le proxy de l'environnement s'il y en
+  a un : `NODE_USE_ENV_PROXY=1 node scripts/relever-apk.mjs`.
+
 ## Version 1.25.0
 
 - **Pièces 3D devient « Catalogue équipement 3D »**, à la demande : même nom

@@ -1,5 +1,5 @@
 import { Download, Globe, Smartphone, WifiOff } from 'lucide-react';
-import { APK } from '@/lib/telechargement';
+import { APK, APK_CATALOGUE } from '@/lib/telechargement';
 import { BoutonInstaller } from './installer';
 
 // Emporter le portail sur l'appareil, par les deux chemins qui existent.
@@ -7,7 +7,7 @@ import { BoutonInstaller } from './installer';
 // mieux vaut pas de bouton qu'un bouton qui renvoie une page introuvable.
 export function Emporter() {
   return (
-    <section className="emporter" aria-labelledby="titre-emporter">
+    <section id="emporter" className="emporter" aria-labelledby="titre-emporter">
       <h2 id="titre-emporter">Emporter le portail</h2>
       <p className="emporter__lede">
         <WifiOff size={17} aria-hidden="true" />
@@ -52,6 +52,34 @@ export function Emporter() {
                 À l’ouverture du fichier, Android demande d’autoriser
                 l’installation depuis cette source. Une mise à jour
                 s’installe par-dessus la précédente.
+              </span>
+            </p>
+          </li>
+        )}
+
+        {APK_CATALOGUE.publie && (
+          <li className="emporter__carte">
+            <h3>
+              <Smartphone size={20} aria-hidden="true" />
+              Catalogue équipement 3D pour Android
+            </h3>
+            <p>
+              L’APK du Catalogue équipement 3D, une des six applications :
+              il s’installe à part du portail et s’ouvre sans réseau, sur le
+              catalogue.
+            </p>
+            <p className="emporter__bouton">
+              <a href={APK_CATALOGUE.fichier} download>
+                <Download size={18} aria-hidden="true" />
+                Télécharger l’APK
+              </a>
+            </p>
+            <p className="emporter__detail">
+              Version {APK_CATALOGUE.version} · {APK_CATALOGUE.taille} · mis
+              en ligne le {APK_CATALOGUE.date}
+              <span className="emporter__note">
+                À l’ouverture du fichier, Android demande d’autoriser
+                l’installation depuis cette source.
               </span>
             </p>
           </li>
